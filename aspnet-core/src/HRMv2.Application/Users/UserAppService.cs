@@ -117,25 +117,7 @@ namespace HRMv2.Users
 
             return MapToEntityDto(user);
         }
-     
-        
-        public override async Task<UserDto> UpdateAsync(UserDto input)
-        {
-            CheckUpdatePermission();
-
-            var user = await _userManager.GetUserByIdAsync(input.Id);
-
-            MapToEntity(input, user);
-
-            CheckErrors(await _userManager.UpdateAsync(user));
-
-            if (input.RoleNames != null)
-            {
-                CheckErrors(await _userManager.SetRolesAsync(user, input.RoleNames));
-            }
-
-            return await GetAsync(input);
-        }
+             
         [HttpPut]
         [AbpAuthorize(PermissionNames.Admin_User_Edit)]
         public async Task<IActionResult> UpdateUserInfo(CreateUpdateUserDto input)
