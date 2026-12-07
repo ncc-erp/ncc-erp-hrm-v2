@@ -66,8 +66,7 @@ namespace HRMv2.Configuration
             };
         }
        
-        [AbpAllowAnonymous]
-        [AbpAuthorize(PermissionNames.Admin_Configuration_LoginSetting_View)]
+        [AbpAllowAnonymous]        
         public async Task<LoginSettingDto> GetLoginSetting()
         {
             return new LoginSettingDto
@@ -160,6 +159,7 @@ namespace HRMv2.Configuration
 
         }
 
+        [AbpAuthorize(PermissionNames.Admin_Configuration_LoginSetting_Edit)]
         public async Task SetLoginSetting(ConfigLoginSetting input)
         {
             await SettingManager.ChangeSettingForApplicationAsync(AppSettingNames.EnableLoginGoogle, input.EnableLoginGoogle.ToString());
@@ -181,6 +181,7 @@ namespace HRMv2.Configuration
         }
 
         [HttpGet]
+        [AbpAuthorize(PermissionNames.Admin_Configuration_View)]
         public async Task<EmailConfigDto> GetEmailSetting()
         {
             return new EmailConfigDto
@@ -196,7 +197,8 @@ namespace HRMv2.Configuration
             };
         }
 
-        [HttpPost]
+        [HttpPost]        
+        [AbpAuthorize(PermissionNames.Admin_Configuration_LoginSetting_Edit)]
         public async Task SetEmailSetting(EmailConfigDto input)
         {
             await SettingManager.ChangeSettingForApplicationAsync(EmailSettingNames.DefaultFromAddress, input.DefaultAddress);
@@ -210,54 +212,63 @@ namespace HRMv2.Configuration
         }
 
        [HttpGet]
+       [AbpAuthorize(PermissionNames.Admin_Configuration_View)]
        public GetResultConnectDto CheckConnectToTimesheet()
        {
           return _timesheetWebService.CheckConnectToTimesheet();
        }
 
        [HttpGet]
+       [AbpAuthorize(PermissionNames.Admin_Configuration_View)]
        public GetResultConnectDto CheckConnectToTalent()
        {
            return _talentWebService.CheckConnectToTalent();
        }
 
        [HttpGet]
+       [AbpAuthorize(PermissionNames.Admin_Configuration_View)]
        public GetResultConnectDto CheckConnectToFinfast()
        {
            return _finfastWebService.CheckConnectToFinfast();
        }
 
        [HttpGet]
+       [AbpAuthorize(PermissionNames.Admin_Configuration_View)]
        public GetResultConnectDto CheckConnectToProject()
        {
            return _projectService.CheckConnectToProject();
        }
 
        [HttpGet]
+       [AbpAuthorize(PermissionNames.Admin_Configuration_View)]
        public GetResultConnectDto CheckConnectToIMS()
        {
            return _imsWebService.CheckConnectToIMS();
        }
 
         [HttpGet]
+        [AbpAuthorize(PermissionNames.Admin_Configuration_View)]
         public Task<GetResultConnectDto> CheckConnectToMmnService()
         {
             return _mmnService.CheckHealthMmnClient();
         }
 
         [HttpGet] 
+        [AbpAuthorize(PermissionNames.Admin_Configuration_View)]
         public async Task<NotifyToChannelDto> GetNotifySettings()
         {
             return await _notificationService.GetNotifySettingAsync();
         }
 
         [HttpPost]
+        [AbpAuthorize(PermissionNames.Admin_Configuration_LoginSetting_Edit)]
         public async Task ChangeNotifySettings(NotifyToChannelDto input)
         {
             await _notificationService.ChangeNotifySettingAsync(input);
         }
 
         [HttpPost]
+        [AbpAuthorize(PermissionNames.Admin_Configuration_LoginSetting_Edit)]
         public async Task ChangeNotifyPlatform(NotifyToPlatformDto input)
         {
             await SettingManager.ChangeSettingForApplicationAsync(AppSettingNames.NotifyToPlatform, input.ToPlatform);
